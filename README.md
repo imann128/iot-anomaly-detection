@@ -232,7 +232,7 @@ All parameters are set via environment variables (or `.env`):
 | `GET /stats` | Aggregate counts, anomaly rate, precision, recall |
 | `GET /comparison/{channel}` | Side-by-side detector stats for a channel |
 
-Full interactive docs at `/docs` (Swagger UI).
+Full interactive docs at `/docs` (Swagger UI). The /docs endpoint provides an interactive Swagger UI where you can query anomaly records, test filters by channel, detector, and severity, and inspect individual flagged timesteps, all without writing any code. It's useful for spot-checking pipeline output before building on top of the API.
 
 ---
 
@@ -244,14 +244,18 @@ The Streamlit dashboard is interactive. Select a detector (or view all three), f
 ![KPIs](images/KPIs.png)
 - **Time-series charts** — anomaly scores over the test window with severity markers
 ![Anomaly Score Time Series](images/Anomaly-Score-Time-Series.png)
+
 - **Score distribution** — histogram of anomaly scores per detector where a right-skewed distribution with a long tail indicates the detector is assigning high scores to a small subset of timesteps, as expected.
 - **Benchmark results table** — PA-F1, PA-Precision, PA-Recall, Raw F1, Raw Precision, Raw Recall for all three detectors
 ![Benchmark-results](images/benchmark-results.png)
+
 - **Severity breakdown** — A bar chart of low/medium/high severity counts per detector. It shows not just how many anomalies each detector flags but how confidently it flags them
 - **Flagged Results** - table of all flagged timesteps, filterable by detector and severity. It is useful for inspecting individual anomalies and their scores.
 ![Flagged Records](images/flagged-records.png)
+
 - **Detector agreement** — overlap analysis across all three detectors. It shows how often detectors agree or fire independently. Timesteps flagged by all three are highest-confidence anomalies; unique flags expose each method's blind spot.
 ![Detector Agreement](images/Detector.png)
+
 - **Sensitivity analysis** — PA-F1 vs `IF_CONTAMINATION` sweep with chart, showing why 0.01 was selected
 ![Contamination Severity](images/Contamination-Severity.png)
 ---
